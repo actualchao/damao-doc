@@ -146,3 +146,44 @@ code[data-line-numbers-max-digits="3"] > [data-line]::before {
 .prose :where(pre):not(:where([class~="not-prose"],[class~="not-prose"] *)) {
   background: #e5e7eb;
 }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 清除 Framer Motion / BlurFade 残留的 transform 和 filter，防止浏览器打印引擎在跨页时截断文字行 */
+  *,
+  *::before,
+  *::after {
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

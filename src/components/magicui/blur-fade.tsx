@@ -48,7 +48,7 @@ const BlurFade = ({
           duration,
           ease: "easeOut",
         }}
-        className={className}
+        className={className ? `${className} print:!opacity-100` : "print:!opacity-100"}
       >
         {children}
       </motion.div>

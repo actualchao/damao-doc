@@ -5,14 +5,14 @@ export const DATA = {
   name: "吴吉超",
   nickName: "大猫(Damao)",
   initials: "Damao",
-  url: "https://www.baidu.com",
+  url: "https://me.actualchao.top/",
   location: "中国/浙江/杭州",
   description:
-    `花名: 大猫/Damao，95年生人（${yearNum}👴）/ 7年前端老兵👨‍🚀‍ `,
+    `花名: 大猫/Damao，95年生人（${yearNum}👴）/ 7年软开老兵👨‍🚀‍ `,
   summary:
-    "2019年工业设计专业毕业,`7年前端工作经验, 1年视觉设计经验`, 喜欢从产品出发打磨技术, 习惯追求本质, `专注、逻辑、自驱是底色`，热爱 `自行车🚲、摩托🛵，徒步`，目前Base杭州",
+    "2019年工业设计专业毕业,`7年软件开发工作经验(偏前端), 1年视觉设计经验`, 喜欢从产品出发打磨技术, 习惯追求本质, `专注、逻辑、自驱是底色`，热爱 `自行车🚲、摩托🛵，徒步`，目前Base杭州",
   avatarUrl: "/me.jpg",
-  skills: ["React", "Three", "Pixi", "D3", "Rxjs", "Typescript", "架构设计"],
+  skills: ["React", "Three", "Pixi", "Rxjs", "Typescript", "架构设计", "Rust"],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
     { href: "/blog", icon: NotebookIcon, label: "Blog" }
@@ -129,6 +129,22 @@ export const DATA = {
     },
   ],
   projects: [
+    {
+      title: "OpenVoxel3D · 基于 Harness 的空间设计 Agent",
+      href: "https://openvoxel3d.actualchao.top/",
+      link: "https://openvoxel3d.actualchao.top/",
+      dates: "2026",
+      description:
+        "以 Agent Harness 为运行主体、具备 ECS 世界设计能力的智能设计 Agent。采用插件化装配与 Client/Worker 分离架构，将无头 ECS 内核、空间约束求解（SCT）与 Three.js 2D/3D 渲染作为领域能力接入 Agent 推理循环，支持自然语言与多模态输入驱动设计、候选预览审批及本地持久化。后续将支持 Electron 桌面端构建，以及由智能体自主开发并安装包含逻辑、交互与渲染的设计功能插件。",
+      technologies: ["Agent Harness", "ECS", "TypeScript", "Three.js", "Web Worker"],
+      links: [
+        {
+          type: "在线 Demo",
+          href: "https://openvoxel3d.actualchao.top/",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+    },
     {
       title: "酷家乐定制工具 · 自由设计（FreeDesign）",
       dates: "2023 - 2025",

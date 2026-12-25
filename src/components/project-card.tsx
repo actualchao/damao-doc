@@ -43,7 +43,7 @@ export function ProjectCard({
   return (
     <Card
       className={
-        "flex flex-col overflow-hidden border hover:shadow-lg transition-all duration-300 ease-out h-full"
+        "flex flex-col overflow-hidden border hover:shadow-lg transition-all duration-300 ease-out h-full print:overflow-visible print:h-auto print:shadow-none print-avoid-break"
       }
     >
       <Link
@@ -74,9 +74,11 @@ export function ProjectCard({
         <div className="space-y-1">
           <CardTitle className="mt-1 text-base">{title}</CardTitle>
           <time className="font-sans text-xs">{dates}</time>
-          <div className="hidden font-sans text-xs underline print:visible">
-            {link?.replace("https://", "").replace("www.", "").replace("/", "")}
-          </div>
+          {link && (
+            <div className="hidden font-sans text-xs underline print:block">
+              {link.replace("https://", "").replace("www.", "").replace(/\/$/, "")}
+            </div>
+          )}
           <Markdown className="prose max-w-full text-pretty font-sans text-xs text-muted-foreground dark:prose-invert">
             {description}
           </Markdown>
