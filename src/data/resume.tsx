@@ -72,7 +72,7 @@ export const DATA = {
     {
       company: "群核科技(酷家乐)",
       href: "https://www.kujiale.com/",
-      badges: ["定制工具前端部", "技术负责人"],
+      badges: ["定制工具前端部", "技术负责人", "连续三年绩效 A"],
       location: "杭州",
       title: "资深软件开发工程师",
       logoUrl: "/kujiale.webp",

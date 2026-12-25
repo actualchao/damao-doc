@@ -58,14 +58,14 @@ export const ResumeCard = ({
         <div className="flex-grow ml-4 items-center flex-col group">
           <CardHeader>
             <div className="flex items-center justify-between gap-x-2 text-base">
-              <h3 className="inline-flex items-center justify-center font-semibold leading-none text-xs sm:text-sm">
-                {title}
+              <h3 className="inline-flex flex-wrap items-center gap-x-1 gap-y-1 font-semibold leading-none text-xs sm:text-sm">
+                <span className="whitespace-nowrap">{title}</span>
                 {badges && (
-                  <span className="inline-flex gap-x-1">
+                  <span className="inline-flex flex-wrap gap-1">
                     {badges.map((badge, index) => (
                       <Badge
                         variant="secondary"
-                        className="align-middle text-xs"
+                        className="align-middle text-xs whitespace-nowrap"
                         key={index}
                       >
                         {badge}
@@ -80,7 +80,7 @@ export const ResumeCard = ({
                   )}
                 />
               </h3>
-              <div className="text-xs sm:text-sm tabular-nums text-muted-foreground text-right">
+              <div className="text-xs sm:text-sm tabular-nums text-muted-foreground text-right whitespace-nowrap shrink-0">
                 {period}
               </div>
             </div>
