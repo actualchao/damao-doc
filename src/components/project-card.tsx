@@ -6,7 +6,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { ProjectVideo, type DemoVideo } from "@/components/project-video";
+import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
+import { Download } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import Markdown from "react-markdown";
@@ -19,7 +22,7 @@ interface Props {
   tags: readonly string[];
   link?: string;
   image?: string;
-  video?: string;
+  video?: DemoVideo;
   links?: readonly {
     icon: React.ReactNode;
     type: string;
@@ -40,27 +43,16 @@ export function ProjectCard({
   links,
   className,
 }: Props) {
+  const videoUrl = video && new URL(video.src, DATA.url).href;
   return (
     <Card
       className={
         "flex flex-col overflow-hidden border hover:shadow-lg transition-all duration-300 ease-out h-full print:overflow-visible print:h-auto print:shadow-none print-avoid-break"
       }
     >
-      <Link
-        href={href || "#"}
-        className={cn("block cursor-pointer", className)}
-      >
-        {video && (
-          <video
-            src={video}
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="pointer-events-none mx-auto h-40 w-full object-cover object-top" // needed because random black line at bottom of video
-          />
-        )}
-        {image && (
+      {video && <ProjectVideo video={video} title={title} />}
+      {image && !video && (
+        <Link href={href || "#"} className={cn("block cursor-pointer", className)}>
           <Image
             src={image}
             alt={title}
@@ -68,16 +60,24 @@ export function ProjectCard({
             height={300}
             className="h-40 w-full overflow-hidden object-cover object-top"
           />
-        )}
-      </Link>
+        </Link>
+      )}
       <CardHeader className="px-2">
         <div className="space-y-1">
           <CardTitle className="mt-1 text-base">{title}</CardTitle>
           <time className="font-sans text-xs">{dates}</time>
           {link && (
-            <div className="hidden font-sans text-xs underline print:block">
+            <a href={link} className="hidden font-sans text-xs underline print:block">
               {link.replace("https://", "").replace("www.", "").replace(/\/$/, "")}
-            </div>
+            </a>
+          )}
+          {video && (
+            <a
+              href={videoUrl}
+              className="hidden text-xs underline print:block"
+            >
+              演示视频（{video.duration}） {videoUrl}
+            </a>
           )}
           <Markdown className="prose max-w-full text-pretty font-sans text-xs text-muted-foreground dark:prose-invert">
             {description}
@@ -99,9 +99,17 @@ export function ProjectCard({
           </div>
         )}
       </CardContent>
-      <CardFooter className="px-2 pb-2">
+      <CardFooter className="gap-2 px-2 pb-2">
+        {video && (
+          <a href={video.src} download className="print:hidden" aria-label={`下载 ${title} 演示视频`}>
+            <Badge variant="outline" className="gap-1.5 px-2 py-1 text-[10px] hover:bg-muted">
+              <Download className="size-3" />
+              下载演示
+            </Badge>
+          </a>
+        )}
         {links && links.length > 0 && (
-          <div className="flex flex-row flex-wrap items-start gap-1">
+          <div className="flex flex-row flex-wrap items-start gap-1 print:hidden">
             {links?.map((link, idx) => (
               <Link href={link?.href} key={idx} target="_blank">
                 <Badge key={idx} className="flex gap-2 px-2 py-1 text-[10px]">

@@ -131,6 +131,7 @@ export const DATA = {
   projects: [
     {
       title: "OpenVoxel3D · 基于 Harness 的空间设计 Agent",
+      video: { src: "/demo/openvoxel3d.mp4", poster: "/demo/openvoxel3d.webp", duration: "00:41" },
       href: "https://openvoxel3d.actualchao.top/",
       link: "https://openvoxel3d.actualchao.top/",
       dates: "2026",
@@ -144,6 +145,14 @@ export const DATA = {
           icon: <Icons.globe className="size-3" />,
         },
       ],
+    },
+    {
+      title: "CrestLab · 3D 实景室内骑行",
+      dates: "2026",
+      video: { src: "/demo/crestlab.mp4", poster: "/demo/crestlab.webp", duration: "00:40" },
+      description:
+        "开发室内骑行桌面应用，让骑手在实景路线中按功率课表训练。基于 Three.js 与 3D Gaussian Splatting 渲染道路场景，将相机轨迹拟合为样条曲线，按实时车速计算前进距离，利用前方采样点确定视角，使镜头随道路转弯和起伏。用 Rust 接入蓝牙骑行台和心率带，实现断线重连与分段训练。通过 SQLite 增量保存骑行数据，支持异常退出后恢复记录、分析功率分区和导出 FIT 文件。",
+      technologies: ["Tauri", "Rust", "React", "Three.js", "3DGS", "BLE"],
     },
     {
       title: "酷家乐定制工具 · 自由设计（FreeDesign）",

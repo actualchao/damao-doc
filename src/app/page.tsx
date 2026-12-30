@@ -15,7 +15,7 @@ const BLUR_FADE_DELAY = 0.04;
 
 export default function Page() {
   return (
-    <main className="flex flex-col min-h-[100dvh] space-y-10 print:block print:min-h-0 print:space-y-6">
+    <main className="flex flex-col min-h-[100dvh] space-y-10 print:block print:min-h-0 print:space-y-3">
       <section id="hero" className="print-avoid-break">
         <div className="mx-auto w-full max-w-2xl space-y-8">
           <div className="gap-2 flex justify-between">
@@ -134,7 +134,7 @@ export default function Page() {
           ))}
         </div>
       </section>
-      <section id="projects">
+      <section id="projects" className="print:break-before-page">
         <div className="space-y-12 w-full py-12 print:py-4 print:space-y-4">
           <BlurFade delay={BLUR_FADE_DELAY * 11}>
             <div className="flex flex-col items-center justify-center space-y-4 text-center print-avoid-break">
