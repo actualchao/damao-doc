@@ -2,6 +2,7 @@ import BlurFade from "@/components/magicui/blur-fade";
 import { HackathonCard } from "@/components/hackathon-card";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { ProjectCard } from "@/components/project-card";
+import { ProjectGrid } from "@/components/project-grid";
 import { ResumeCard } from "@/components/resume-card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -148,17 +149,17 @@ export default function Page() {
               </div>
             </div>
           </BlurFade>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto print:block print:space-y-3">
+          <ProjectGrid>
             {DATA.projects.map(({ technologies, ...project }, id) => (
               <BlurFade
                 key={project.title}
                 delay={BLUR_FADE_DELAY * 12 + id * 0.05}
-                className="print-avoid-break"
+                className="pb-3 print:pb-0 print-avoid-break"
               >
                 <ProjectCard {...project} tags={technologies} />
               </BlurFade>
             ))}
-          </div>
+          </ProjectGrid>
           {/* <BlurFade delay={BLUR_FADE_DELAY * 14}>
             <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
               其他项目：

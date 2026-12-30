@@ -47,7 +47,7 @@ export function ProjectCard({
   return (
     <Card
       className={
-        "flex flex-col overflow-hidden border hover:shadow-lg transition-all duration-300 ease-out h-full print:overflow-visible print:h-auto print:shadow-none print-avoid-break"
+        "flex flex-col overflow-hidden border hover:shadow-lg transition-shadow duration-300 ease-out print:overflow-visible print:shadow-none print-avoid-break"
       }
     >
       {video && <ProjectVideo video={video} title={title} />}
@@ -62,10 +62,14 @@ export function ProjectCard({
           />
         </Link>
       )}
-      <CardHeader className="px-2">
+      <CardHeader className="px-3 pt-2 print:px-2 print:pt-0">
         <div className="space-y-1">
-          <CardTitle className="mt-1 text-base">{title}</CardTitle>
-          <time className="font-sans text-xs">{dates}</time>
+          <CardTitle className="mt-1 text-balance break-keep [overflow-wrap:anywhere] text-base leading-snug print:text-wrap print:break-normal print:leading-6">
+            {title}
+          </CardTitle>
+          <time className="font-sans text-xs tabular-nums text-muted-foreground print:text-foreground">
+            {dates}
+          </time>
           {link && (
             <a href={link} className="hidden font-sans text-xs underline print:block">
               {link.replace("https://", "").replace("www.", "").replace(/\/$/, "")}
@@ -79,12 +83,12 @@ export function ProjectCard({
               演示视频（{video.duration}） {videoUrl}
             </a>
           )}
-          <Markdown className="prose max-w-full text-pretty font-sans text-xs text-muted-foreground dark:prose-invert">
+          <Markdown className="prose max-w-full text-pretty font-sans text-[13px] leading-5 text-muted-foreground dark:prose-invert print:text-xs">
             {description}
           </Markdown>
         </div>
       </CardHeader>
-      <CardContent className="mt-auto flex flex-col px-2">
+      <CardContent className="flex flex-col px-3 print:px-2">
         {tags && tags.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-1">
             {tags?.map((tag) => (
@@ -99,7 +103,7 @@ export function ProjectCard({
           </div>
         )}
       </CardContent>
-      <CardFooter className="gap-2 px-2 pb-2">
+      <CardFooter className="flex-wrap gap-2 px-3 py-3 empty:pt-0 print:px-2 print:py-2">
         {video && (
           <a href={video.src} download className="print:hidden" aria-label={`下载 ${title} 演示视频`}>
             <Badge variant="outline" className="gap-1.5 px-2 py-1 text-[10px] hover:bg-muted">
