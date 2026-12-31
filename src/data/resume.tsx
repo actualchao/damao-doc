@@ -106,14 +106,16 @@ export const DATA = {
   ],
   projects: [
     {
-      title: "OpenVoxel3D · 基于 Harness 的空间设计 Agent",
+      title: "OpenVoxel3D · 插件化 2D/3D 空间设计 Agent 平台",
       video: { src: "/demo/openvoxel3d.mp4", poster: "/demo/openvoxel3d.webp", duration: "00:41" },
       href: "https://openvoxel3d.actualchao.top/",
       link: "https://openvoxel3d.actualchao.top/",
       dates: "2026",
       description:
-        "以 Agent Harness 为运行主体、具备 ECS 世界设计能力的智能设计 Agent。采用插件化装配与 Client/Worker 分离架构，将无头 ECS 内核、空间约束求解（SCT）与 Three.js 2D/3D 渲染作为领域能力接入 Agent 推理循环，支持自然语言与多模态输入驱动设计、候选预览审批及本地持久化。后续将支持 Electron 桌面端构建，以及由智能体自主开发并安装包含逻辑、交互与渲染的设计功能插件。",
-      technologies: ["Agent Harness", "ECS", "TypeScript", "Three.js", "Web Worker"],
+        "面向 AI 协作的插件化 2D/3D 设计平台与 Agent Harness 框架。采用 Cordis 插件底座与无头核心分层，基于 bitECS、Signals 构建与渲染解耦的业务内核及空间约束求解引擎（SCT），统一承接自然语言指令与人工交互的试算、预览审批与版本持久化。\n\n" +
+        "同一底座同构交付纯静态 Web（Web Worker + IndexedDB）与 Electron 桌面端（原生 SQLite），内置标准 MCP Server 与反向桥接，支持外部 Agent 跨端读写文档、渲染 2D 平面图并实时驱动 Three.js 场景。\n\n" +
+        "构建统一插件 SDK、宿主共享模块表及激活失败自动回退机制；落地 Agent 自主插件开发闭环（源码生成、内置 esbuild 编译审计、隔离试运行与审批热装）和双端受控插件市场，全仓覆盖 1,055+ 单元测试。",
+      technologies: ["Agent Harness", "MCP", "ECS", "TypeScript", "Three.js", "Electron"],
       links: [
         {
           type: "在线 Demo",
