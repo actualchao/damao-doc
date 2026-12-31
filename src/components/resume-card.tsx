@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 import React from "react";
+import Markdown from "react-markdown";
 
 interface ResumeCardProps {
   logoUrl: string;
@@ -100,7 +101,9 @@ export const ResumeCard = ({
               }}
               className="mt-2 text-xs sm:text-sm print:!opacity-100 print:!h-auto"
             >
-              {description}
+              <Markdown className="prose max-w-full text-pretty font-sans text-xs sm:text-sm text-foreground dark:prose-invert prose-p:my-0 prose-ul:my-1 prose-ul:pl-4 prose-li:my-1 prose-strong:font-semibold">
+                {description}
+              </Markdown>
             </motion.div>
           )}
         </div>

@@ -62,38 +62,41 @@ export function ProjectCard({
           />
         </Link>
       )}
-      <CardHeader className="px-3 pt-2 print:px-2 print:pt-0">
-        <div className="space-y-1">
-          <CardTitle className="mt-1 text-balance break-keep [overflow-wrap:anywhere] text-base leading-snug print:text-wrap print:break-normal print:leading-6">
-            {title}
-          </CardTitle>
-          <time className="font-sans text-xs tabular-nums text-muted-foreground print:text-foreground">
-            {dates}
-          </time>
-          {link && (
-            <a href={link} className="hidden font-sans text-xs underline print:block">
-              {link.replace("https://", "").replace("www.", "").replace(/\/$/, "")}
-            </a>
+      <CardHeader className="px-3 pt-2 print:px-2.5 print:pt-1.5 print:pb-0">
+        <div className="space-y-1 print:space-y-0.5">
+          <div className="print:flex print:items-baseline print:justify-between print:gap-2">
+            <CardTitle className="mt-1 text-balance break-keep [overflow-wrap:anywhere] text-base leading-snug print:mt-0 print:text-wrap print:break-normal print:text-[13px] print:leading-snug">
+              {title}
+            </CardTitle>
+            <time className="font-sans text-xs tabular-nums text-muted-foreground print:shrink-0 print:text-[11px] print:text-muted-foreground">
+              {dates}
+            </time>
+          </div>
+          {(link || video) && (
+            <div className="hidden print:flex print:flex-wrap print:gap-x-3 print:text-[10.5px] print:leading-tight">
+              {link && (
+                <a href={link} className="font-sans underline">
+                  {link.replace("https://", "").replace("www.", "").replace(/\/$/, "")}
+                </a>
+              )}
+              {video && (
+                <a href={videoUrl} className="underline">
+                  演示视频（{video.duration}） {videoUrl}
+                </a>
+              )}
+            </div>
           )}
-          {video && (
-            <a
-              href={videoUrl}
-              className="hidden text-xs underline print:block"
-            >
-              演示视频（{video.duration}） {videoUrl}
-            </a>
-          )}
-          <Markdown className="prose max-w-full text-pretty font-sans text-[13px] leading-5 text-muted-foreground dark:prose-invert print:text-xs">
+          <Markdown className="prose max-w-full text-pretty font-sans text-[13px] leading-5 text-muted-foreground dark:prose-invert print:text-[11px] print:leading-[1.45] print:prose-p:my-1">
             {description}
           </Markdown>
         </div>
       </CardHeader>
-      <CardContent className="flex flex-col px-3 print:px-2">
+      <CardContent className="flex flex-col px-3 print:px-2.5 print:pb-1.5 print:pt-0">
         {tags && tags.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-1">
+          <div className="mt-2 flex flex-wrap gap-1 print:mt-1">
             {tags?.map((tag) => (
               <Badge
-                className="px-1 py-0 text-[10px]"
+                className="px-1 py-0 text-[10px] print:px-1.5 print:text-[9.5px]"
                 variant="secondary"
                 key={tag}
               >
@@ -103,7 +106,7 @@ export function ProjectCard({
           </div>
         )}
       </CardContent>
-      <CardFooter className="flex-wrap gap-2 px-3 py-3 empty:pt-0 print:px-2 print:py-2">
+      <CardFooter className="flex-wrap gap-2 px-3 py-3 empty:pt-0 print:hidden">
         {video && (
           <a href={video.src} download className="print:hidden" aria-label={`下载 ${title} 演示视频`}>
             <Badge variant="outline" className="gap-1.5 px-2 py-1 text-[10px] hover:bg-muted">

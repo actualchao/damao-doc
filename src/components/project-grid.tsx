@@ -27,7 +27,7 @@ export function ProjectGrid({ children }: { children: ReactNode }) {
   return (
     <div
       ref={gridRef}
-      className="mx-auto grid max-w-[800px] grid-cols-1 items-start gap-x-3 sm:grid-cols-2 print:block print:space-y-3"
+      className="mx-auto grid max-w-[800px] grid-cols-1 items-start gap-x-3 sm:grid-cols-2 print:block print:max-w-none print:space-y-2"
     >
       {children}
     </div>

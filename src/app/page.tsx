@@ -18,7 +18,7 @@ export default function Page() {
   return (
     <main className="flex flex-col min-h-[100dvh] space-y-10 print:block print:min-h-0 print:space-y-3">
       <section id="hero" className="print-avoid-break">
-        <div className="mx-auto w-full max-w-2xl space-y-8">
+        <div className="mx-auto w-full max-w-2xl space-y-8 print:max-w-none print:space-y-2">
           <div className="gap-2 flex justify-between">
             <div className="flex-col flex flex-1 space-y-1.5">
               <BlurFadeText
@@ -136,14 +136,14 @@ export default function Page() {
         </div>
       </section>
       <section id="projects" className="print:break-before-page">
-        <div className="space-y-12 w-full py-12 print:py-4 print:space-y-4">
+        <div className="space-y-12 w-full py-12 print:py-0 print:space-y-2">
           <BlurFade delay={BLUR_FADE_DELAY * 11}>
-            <div className="flex flex-col items-center justify-center space-y-4 text-center print-avoid-break">
-              <div className="space-y-2">
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl print:text-2xl">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center print:items-start print:text-left print:space-y-0 print-avoid-break">
+              <div className="space-y-2 print:space-y-0">
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl print:text-xl print:tracking-normal">
                   项目相关
                 </h2>
-                <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed print:text-xs">
+                <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed print:hidden">
                   一些我很喜欢的项目，部分公开项目可体验
                 </p>
               </div>
@@ -184,10 +184,10 @@ export default function Page() {
           </BlurFade> */}
         </div>
       </section>
-      <BlurFade delay={BLUR_FADE_DELAY * 14} className="print-avoid-break">
-        <div className="flex mb-3">
-          <img className="size-24 mr-2" src="/wx_qrcode.jpg" alt="" />
-          <img className="size-24 mr-2" src="/maimai_qrcode.jpg" alt="" />
+      <BlurFade delay={BLUR_FADE_DELAY * 14} className="print-avoid-break print:flex print:items-center print:justify-between print:pt-2">
+        <div className="flex mb-3 print:mb-0">
+          <img className="size-24 mr-2 print:size-16" src="/wx_qrcode.jpg" alt="" />
+          <img className="size-24 mr-2 print:size-16" src="/maimai_qrcode.jpg" alt="" />
         </div>
         <p className="prose max-w-full text-pretty font-sans text-xs text-muted-foreground dark:prose-invert">
           👉在线地址：{DATA.url}
